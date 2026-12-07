@@ -1,37 +1,145 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🍋 Lemon Racing Team — Portal</title>
-<meta http-equiv="refresh" content="0; url=https://silverhold-hosting.web.id/LRT-Team/">
-<link rel="canonical" href="https://silverhold-hosting.web.id/LRT-Team/">
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-  body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 30% 30%,#facc15 0%,#eab308 30%,#0d0d0d 75%);color:#f5f0e6;text-align:center;padding:2rem}
-  .portal{background:rgba(20,18,10,.75);backdrop-filter:blur(12px);padding:3rem 2.5rem;border-radius:32px;border:1px solid rgba(250,204,21,.3);box-shadow:0 20px 60px rgba(0,0,0,.7);max-width:480px}
-  .portal h1{font-size:2rem;background:linear-gradient(135deg,#fde047,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
-  .portal p{color:#b8b0a0;margin-bottom:1.5rem;line-height:1.6}
-  .portal a{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#0d0d0d;text-decoration:none;padding:.9rem 2rem;border-radius:60px;font-weight:800;font-size:1rem;transition:.3s;box-shadow:0 4px 20px rgba(250,204,21,.4)}
-  .portal a:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(250,204,21,.6)}
-  .spinner{width:40px;height:40px;border:4px solid rgba(250,204,21,.2);border-top-color:#facc15;border-radius:50%;animation:spin 1s linear infinite;margin:1.5rem auto 0}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .small{font-size:.8rem;color:#666;margin-top:1.5rem}
-</style>
-<script>
-  // Redirect cepat + fallback kalau meta refresh diblokir
-  window.location.replace("https://silverhold-hosting.web.id/LRT-Team/");
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lemon Racing Team · LRT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Cadangan: kalau JavaScript mati, tetap diarahkan setelah 4 detik -->
+  <noscript><meta http-equiv="refresh" content="4;url=https://silverhold-hosting.web.id/LRT-Team"></noscript>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+    html, body { height: 100%; }
+
+    body {
+      background: #0d0d0d;
+      color: #f5f0e6;
+      overflow: hidden;
+    }
+
+    /* background efek kuning lemon */
+    .bg-lemon {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 30%, #facc15 0%, #eab308 40%, #0d0d0d 80%);
+      opacity: 0.25;
+    }
+
+    /* ============ LOADING SCREEN ============ */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      text-align: center;
+      transition: opacity 0.6s ease;
+    }
+
+    #loading-screen.fade-out { opacity: 0; }
+
+    .loader-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 60px rgba(250, 204, 21, 0.3);
+      margin-bottom: 2rem;
+      animation: pulseLogo 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(250, 204, 21, 0.2); }
+      50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(250, 204, 21, 0.5); }
+    }
+
+    .loader-spinner {
+      width: 70px;
+      height: 70px;
+      border: 4px solid rgba(250, 204, 21, 0.15);
+      border-top: 4px solid #facc15;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      position: relative;
+    }
+
+    .loader-spinner::after {
+      content: '';
+      position: absolute;
+      top: -4px; left: -4px; right: -4px; bottom: -4px;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-bottom: 4px solid #fde047;
+      animation: spin 0.6s linear infinite reverse;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loader-text {
+      margin-top: 1.5rem;
+      color: #facc15;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      animation: blinkText 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blinkText {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .manual-link {
+      margin-top: 1.5rem;
+      font-size: .8rem;
+      color: #b8b0a0;
+      text-decoration: none;
+    }
+    .manual-link:hover { color: #facc15; }
+
+    @media (max-width: 700px) {
+      .loader-logo { width: 80px; height: 80px; }
+      .loader-spinner { width: 50px; height: 50px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="portal">
-    <h1>🍋 Lemon Racing Team</h1>
-    <p>Mengarahkan kamu ke website LRT...</p>
-    <a href="https://silverhold-hosting.web.id/LRT-Team/">
-      Buka Website LRT →
-    </a>
-    <div class="spinner"></div>
-    <p class="small">Kalau tidak redirect otomatis, klik tombol di atas</p>
-  </div>
+
+<div class="bg-lemon"></div>
+
+<div id="loading-screen">
+  <img src="logo.png" alt="LRT Logo" class="loader-logo"
+       onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23facc15\'/%3E%3Ctext x=\'20\' y=\'70\' font-size=\'48\' font-weight=\'900\' fill=\'%231a1a1a\' font-family=\'Inter\'%3EL%3C/text%3E%3Ctext x=\'55\' y=\'70\' font-size=\'40\' font-weight=\'800\' fill=\'%231a1a1a\' font-family=\'Inter\'%3ERT%3C/text%3E%3C/svg%3E'">
+  <div class="loader-spinner"></div>
+  <div class="loader-text">LOADING...</div>
+  <a class="manual-link" href="https://silverhold-hosting.web.id/LRT-Team">Klik di sini jika tidak berpindah otomatis</a>
+</div>
+
+<script>
+  // ============================================================
+  // Setelah loading selesai, otomatis pindah ke LRT-Team
+  // ============================================================
+  var TARGET_URL = 'https://silverhold-hosting.web.id/LRT-Team';
+  var LOADING_MS = 1200; // lama efek loading (ms), ubah sesuai selera
+
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      document.getElementById('loading-screen').classList.add('fade-out');
+      // tunggu animasi fade selesai (0.6 detik), lalu pindah
+      setTimeout(function () {
+        window.location.replace(TARGET_URL);
+      }, 600);
+    }, LOADING_MS);
+  });
+</script>
 </body>
 </html>
